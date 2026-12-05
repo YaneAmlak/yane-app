@@ -1,0 +1,191 @@
+/* ============================================================
+   «مشتری الان می‌خواهد» + سلسله‌مراتب تازه‌ی صفحه‌ی اول (نسخه‌ی مشاور) + ثبت سریع
+   بعد از style.css بارگذاری می‌شود. کمترین اندازه‌ی متن: ۱۳ پیکسل.
+   ============================================================ */
+
+/* ---------- صفحه‌ی اول: یک کادر اصلی، دو کادر متوسط، ردیف‌های باریک ---------- */
+.qf-hero, .qf-more-btn { display: none; }
+body.crm-only .home-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; gap: 10px; }
+
+body.crm-only .qf-hero { display: flex; flex-direction: column; gap: 12px; grid-column: 1 / -1; grid-row: 1; padding: 16px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #22d3ee, #0369a1); box-shadow: 0 8px 18px rgba(3, 105, 161, .25); }
+.qf-hero-t { font-size: 22px; font-weight: 800; line-height: 1.3; }
+.qf-hero-b { display: flex; gap: 8px; }
+.qf-hero-btn { flex: 1; height: 48px; border: 0; border-radius: 14px; background: #fff; color: #0369a1; font: inherit; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.qf-hero-btn.is-alt { background: rgba(255, 255, 255, .2); color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+.qf-hero-btn svg { flex: none; }
+
+/* دو کادر متوسط */
+body.crm-only .home-grid .home-card[data-action="clients"] { grid-column: 1; grid-row: 2; min-height: 104px; padding: 12px 8px; gap: 8px; }
+body.crm-only .home-grid .home-card[data-action="listings"] { grid-column: 2; grid-row: 2; min-height: 104px; padding: 12px 8px; gap: 8px; }
+body.crm-only .home-grid .home-card[data-action="clients"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="listings"] .hc-title { font-size: 17px; }
+body.crm-only .home-grid .home-card[data-action="clients"] .hc-sub,
+body.crm-only .home-grid .home-card[data-action="listings"] .hc-sub { font-size: 13px; }
+
+/* ردیف‌های باریک */
+body.crm-only .home-grid .home-card[data-action="card-views"],
+body.crm-only .home-grid .home-card[data-action="quick-note"],
+body.crm-only .home-grid .home-card[data-action="ad"],
+body.crm-only .home-grid .home-card[data-action="collab"],
+body.crm-only .home-grid .home-card[data-action="deals"],
+body.crm-only .home-grid .home-card[data-action="converter"] {
+  grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; align-items: center; text-align: start; gap: 10px;
+  min-height: 52px; padding: 0 14px; background: #fff; color: var(--ink); border: .5px solid var(--line); box-shadow: none; overflow: visible;
+}
+body.crm-only .home-grid .home-card[data-action="card-views"] { grid-row: 3; }
+body.crm-only .home-grid .home-card[data-action="quick-note"] { grid-row: 4; }
+body.crm-only .home-grid .home-card[data-action="card-views"]::before,
+body.crm-only .home-grid .home-card[data-action="ad"]::before { display: none; }
+body.crm-only .home-grid .home-card[data-action="card-views"] .hc-icon,
+body.crm-only .home-grid .home-card[data-action="quick-note"] .hc-icon,
+body.crm-only .home-grid .home-card[data-action="ad"] .hc-icon,
+body.crm-only .home-grid .home-card[data-action="collab"] .hc-icon,
+body.crm-only .home-grid .home-card[data-action="deals"] .hc-icon,
+body.crm-only .home-grid .home-card[data-action="converter"] .hc-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--brand-soft); color: var(--brand-dark); flex: none; }
+body.crm-only .home-grid .home-card[data-action="card-views"] .hc-icon svg,
+body.crm-only .home-grid .home-card[data-action="quick-note"] .hc-icon svg,
+body.crm-only .home-grid .home-card[data-action="ad"] .hc-icon svg,
+body.crm-only .home-grid .home-card[data-action="collab"] .hc-icon svg,
+body.crm-only .home-grid .home-card[data-action="deals"] .hc-icon svg,
+body.crm-only .home-grid .home-card[data-action="converter"] .hc-icon svg { width: 20px; height: 20px; }
+body.crm-only .home-grid .home-card[data-action="card-views"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="quick-note"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="ad"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="collab"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="deals"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="converter"] .hc-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+body.crm-only .home-grid .home-card[data-action="card-views"] .hc-sub,
+body.crm-only .home-grid .home-card[data-action="quick-note"] .hc-sub,
+body.crm-only .home-grid .home-card[data-action="ad"] .hc-sub,
+body.crm-only .home-grid .home-card[data-action="collab"] .hc-sub,
+body.crm-only .home-grid .home-card[data-action="deals"] .hc-sub,
+body.crm-only .home-grid .home-card[data-action="converter"] .hc-sub { font-size: 13px; color: var(--muted); margin: 0 auto 0 0; }
+
+/* «بیشتر»: ساخت آگهی، همکاری‌ها، قراردادها، تبدیل */
+body.crm-only .home-grid:not(.qf-more) .home-card[data-action="ad"],
+body.crm-only .home-grid:not(.qf-more) .home-card[data-action="collab"],
+body.crm-only .home-grid:not(.qf-more) .home-card[data-action="deals"],
+body.crm-only .home-grid:not(.qf-more) .home-card[data-action="converter"] { display: none; }
+body.crm-only .home-grid.qf-more .home-card[data-action="ad"],
+body.crm-only .home-grid.qf-more .home-card[data-action="collab"],
+body.crm-only .home-grid.qf-more .home-card[data-action="deals"],
+body.crm-only .home-grid.qf-more .home-card[data-action="converter"] { grid-row: auto; }
+body.crm-only .qf-more-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; grid-column: 1 / -1; grid-row: 5; padding: 10px 12px; border: 1.5px dashed #94a3b8; border-radius: 14px; background: transparent; font: inherit; cursor: pointer; text-align: center; }
+.qf-more-t { font-size: 15px; font-weight: 800; color: var(--brand-dark); }
+.qf-more-s { font-size: 13px; color: var(--muted); line-height: 1.5; }
+body.crm-only .home-grid.qf-more .qf-more-s { display: none; }
+
+/* ---------- صفحه‌ی «مشتری الان می‌خواهد» ---------- */
+#screen-quickfind { padding: 12px; }
+.qf-box { background: var(--card); border: .5px solid var(--line); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+.qf-label, .qe-label { font-size: 14px; font-weight: 800; color: var(--ink); }
+.qf-row, .qe-row { display: flex; gap: 10px; align-items: stretch; }
+.qf-row textarea, .qe-row textarea { flex: 1; min-width: 0; min-height: 54px; border: 0; border-radius: 16px; background: var(--bg); padding: 12px 14px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); resize: none; }
+.qf-mic, .qe-mic { display: flex; align-items: center; gap: 6px; padding: 0 16px; min-height: 54px; border: 0; border-radius: 18px; background: var(--brand-dark); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.qf-mic[hidden], .qe-mic[hidden], .qf-understood[hidden] { display: none; }
+.qf-mic.is-listening, .qe-mic.is-listening { background: var(--danger); }
+.qf-status, .qe-status { font-size: 13px; color: var(--muted); min-height: 0; }
+.qf-status:empty, .qe-status:empty { display: none; }
+.qf-status.is-err, .qe-status.is-err { color: var(--danger); }
+.qf-u-t { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.qf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.qf-chip { font-size: 14px; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); padding: 6px 12px; border-radius: 999px; }
+
+.qf-hint { margin-top: 14px; padding: 14px; border-radius: 16px; background: #fff; border: 1.5px dashed var(--line); font-size: 15px; line-height: 1.9; color: var(--muted); }
+.qf-hint b { color: var(--ink); }
+.qf-res-head { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 2px 8px; }
+.qf-res-head b { font-size: 17px; font-weight: 800; }
+.qf-res-head span { font-size: 14px; color: var(--muted); }
+.qf-note { font-size: 14px; color: #8a5a12; background: #f3e6cc; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; }
+.qf-link { border: 0; background: none; color: var(--brand-dark); font: inherit; font-size: 14px; font-weight: 800; text-decoration: underline; cursor: pointer; padding: 0 4px; }
+
+.qf-card { background: var(--card); border: .5px solid var(--line); border-radius: 22px; padding: 14px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
+.qf-card-main { display: flex; flex-direction: column; gap: 10px; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.qf-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.qf-card-title { display: block; font-size: 18px; font-weight: 800; }
+.qf-card-spec { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.qf-card-price { font-size: 20px; font-weight: 800; }
+.qf-tag { flex: none; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.qf-tag.ok { background: var(--brand-soft); color: var(--brand-dark); }
+.qf-tag.warn { background: #f3e6cc; color: #8a5a12; }
+.qf-card-actions { display: flex; gap: 8px; }
+.qf-btn { flex: 1; min-height: 48px; border: 1.5px solid var(--ink); border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; cursor: pointer; text-align: center; padding: 0 8px; }
+.qf-btn.dark { flex: 1.3; background: var(--ink); color: #fff; }
+.qf-btn.is-off { border-color: var(--line); color: var(--muted); background: var(--bg); font-size: 13px; cursor: default; }
+.qf-save { width: 100%; min-height: 52px; margin-top: 4px; border: 1.5px dashed var(--brand-dark); border-radius: 16px; background: transparent; color: var(--brand-dark); font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.qf-empty { margin-top: 14px; background: var(--card); border: .5px solid var(--line); border-radius: 22px; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+.qf-empty b { font-size: 19px; font-weight: 800; }
+.qf-empty p { font-size: 15px; color: var(--muted); line-height: 1.8; margin: 0; }
+.qf-primary { min-height: 54px; margin-top: 4px; border: 0; border-radius: 16px; background: var(--brand-dark); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+/* حالت «در حال گوش دادن» */
+.qf-listen { display: none; margin-top: 14px; background: var(--card); border: .5px solid var(--line); border-radius: 22px; padding: 22px 16px; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+#screen-quickfind.is-listening .qf-listen { display: flex; }
+#screen-quickfind.is-listening #qf-results, #screen-quickfind.is-listening .qf-understood, #screen-quickfind.is-listening .qf-status:not(.is-err) { display: none; }
+.qf-listen-ring { width: 96px; height: 96px; border-radius: 50%; background: var(--brand-soft); display: grid; place-items: center; animation: qfPulse 1.6s ease-in-out infinite; }
+.qf-listen-dot { width: 64px; height: 64px; border-radius: 50%; background: var(--brand-dark); color: #fff; display: grid; place-items: center; }
+.qf-listen b { font-size: 20px; font-weight: 800; }
+.qf-listen p { font-size: 15px; color: var(--muted); margin: 0; }
+.qf-listen .qf-primary { width: 100%; background: var(--ink); }
+.qf-ghost { width: 100%; min-height: 50px; border: 1.5px solid var(--ink); border-radius: 16px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+@keyframes qfPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .qf-listen-ring { animation: none; } }
+
+/* ---------- ثبت سریع داخل فرم‌ها ---------- */
+.qe-box { background: var(--brand-soft); border-radius: 16px; padding: 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+.qe-row textarea { min-height: 50px; background: #fff; font-size: 15px; }
+.qe-mic { min-height: 50px; border-radius: 16px; }
+.qe-fill { min-height: 46px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.qe-note { font-size: 14px; color: var(--brand-dark); line-height: 1.7; }
+.qe-note:empty { display: none; }
+.qe-note.is-err { color: var(--danger); }
+.qe-more { margin: 4px 0 12px; }
+.qe-more > summary { cursor: pointer; font-size: 15px; font-weight: 800; color: var(--brand-dark); padding: 10px 0; list-style: none; }
+.qe-more > summary::-webkit-details-marker { display: none; }
+.qe-more > summary::before { content: '＋ '; }
+.qe-more[open] > summary::before { content: '－ '; }
+
+/* ---------- فرم فایل: گروه‌بندی و گزینه‌های لمسی ---------- */
+.lf-g { background: var(--bg); border-radius: 16px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.lf-gt { font-size: 15px; font-weight: 800; color: var(--brand-dark); margin-bottom: 4px; }
+.lf-seg { display: flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-bottom: 6px; }
+.lf-seg button { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+.lf-seg button.on { background: var(--brand-dark); color: #fff; font-weight: 800; }
+.opt-grp { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px; border-radius: 14px; }
+.opt { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.opt.on { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; font-weight: 700; }
+.qe-filled { background: #e3f5f0 !important; border-color: var(--brand-dark) !important; }
+.opt-grp.qe-filled { box-shadow: 0 0 0 2px var(--brand-dark); background: #e3f5f0 !important; }
+.lf-g .set-row label { font-size: 14px; }
+
+/* ---------- صفحه‌ی مشتری ---------- */
+.rd-stage-t { font-size: 14px; color: var(--muted); margin-bottom: -6px; }
+.rd-stages.one-row { flex-wrap: nowrap; }
+.rd-stages.one-row button { font-size: 14px; padding: 0 2px; }
+.rd-lost { font-size: 14px; color: #b3261e; }
+.rd-linkbtn { border: 0; background: none; padding: 0 4px; font: inherit; font-size: 14px; font-weight: 800; color: inherit; text-decoration: underline; cursor: pointer; }
+.rd-hint.bad { color: #b3261e; font-size: 14px; line-height: 1.8; }
+.rd-fu + .rd-linkbtn, .rd-linkbtn[data-cl-fu] { color: var(--muted); align-self: flex-start; }
+.rd-dellink { display: block; margin: 18px auto 8px; border: 0; background: none; padding: 8px 12px; font: inherit; font-size: 14px; color: #b3261e; text-decoration: underline; cursor: pointer; }
+.cl-note-row { display: flex; gap: 8px; align-items: stretch; }
+.cl-note-row textarea { flex: 1; min-width: 0; border-radius: 16px; resize: vertical; }
+.cl-note-row .qe-mic { min-height: 56px; border-radius: 16px; align-self: flex-start; }
+.cl-sug { border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.cl-sug-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.cl-sug-main { display: flex; flex-direction: column; gap: 2px; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: start; cursor: pointer; }
+.cl-sug-main b { font-size: 16px; font-weight: 800; }
+.cl-sug-main span { font-size: 14px; color: var(--muted); }
+.cl-sug-price { font-size: 15px; font-weight: 700; }
+.cl-tag { flex: none; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.cl-tag.ok { background: var(--brand-soft); color: var(--brand-dark); }
+.cl-tag.warn { background: #f3e6cc; color: #8a5a12; }
+.cl-sug-act { display: flex; gap: 8px; }
+.cl-sug-act .rd-btn { flex: 1; min-height: 46px; font-size: 14px; }
+.rd-btn.dark { background: var(--ink); color: #fff; border: 0; flex: 1.4; }
+
+/* ---------- «نزدیک به مناسب» و «چرا پیدا نشد؟» ---------- */
+.ld-none, .cl-none { font-size: 14px; line-height: 1.9; color: var(--muted); text-align: start; padding: 8px 2px; display: flex; flex-direction: column; gap: 2px; }
+.ld-none b, .cl-none b { font-size: 16px; color: var(--ink); }
+.rd-h.sub, .cl-near-t { margin-top: 12px; font-size: 15px; color: #8a5a12; }
+.cl-miss, .qf-miss { display: block; font-size: 14px; line-height: 1.7; color: #8a5a12; background: #f3e6cc; border-radius: 10px; padding: 4px 10px; }
+.qf-empty p { font-size: 15px; }
