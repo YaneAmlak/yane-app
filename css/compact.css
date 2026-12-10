@@ -1,0 +1,355 @@
+/* ============================================================
+   Yane — فشرده‌سازی + رنگ‌بندی معنادار + فرم‌های یک‌صفحه‌ای
+   بعد از quickfind.css بارگذاری می‌شود. کمترین اندازه‌ی متن ۱۲٫۵ پیکسل.
+   رنگ‌ها: سبز = فروش/معامله، نیلی = رهن و اجاره، آبی = تماس اول/ساختمان،
+   نارنجی = بازدید/داخل واحد، بنفش = مذاکره/مالک، قرمز = عقب‌افتاده، خاکستری = بسته/از دست رفته
+   ============================================================ */
+
+/* ---------- برگه‌ی فرم ---------- */
+.sheet { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); max-height: min(94vh, calc(var(--app-vvh, 100vh) - 8px)); }
+.sheet:has(.dialog-btns) { padding-bottom: 0; }
+.sheet-handle { margin-bottom: 6px; }
+.sheet-title { font-size: 15px; margin-bottom: 8px; }
+.sheet-title.fm-title { display: flex; align-items: center; justify-content: space-between; text-align: start; gap: 8px; }
+.dialog-btns { gap: 8px; margin-top: 8px; position: sticky; bottom: 0; z-index: 3; background: var(--card, #fff); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+.dialog-btns .btn { min-height: 42px; font-size: 14px; border-radius: 12px; }
+
+/* ---------- فیلدها ---------- */
+.set-row { margin-bottom: 8px; min-width: 0; }
+.set-row label { font-size: 12.5px; margin-bottom: 3px; white-space: nowrap; }
+.set-row input[type="text"], .set-row input[type="date"], .set-row input[type="tel"], .set-row select { padding: 7px 10px; min-height: 40px; font-size: 14px; border-radius: 10px; width: 100%; box-sizing: border-box; }
+.set-row textarea { padding: 8px 10px; font-size: 14px; border-radius: 10px; width: 100%; box-sizing: border-box; resize: vertical; }
+.set-row label input[type="checkbox"] { width: auto; min-height: 0; }
+.fgl { font-size: 12.5px; color: #64748b; font-weight: 600; margin: 0 0 4px; }
+
+/* ---------- بگو / متن کنار عنوان ---------- */
+.fm-bar { display: flex; gap: 6px; }
+.fm-qb { border: 0; border-radius: 10px; min-height: 34px; padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; background: #ccfbf1; color: #0f766e; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.fm-qb svg { width: 16px; height: 16px; }
+.fm-quick { margin-bottom: 8px; }
+.fm-quick[hidden] { display: none; }
+.qe-box { padding: 8px; margin-bottom: 0; gap: 6px; border-radius: 14px; }
+.qe-label { font-size: 13px; }
+.qe-row { gap: 6px; }
+.qe-row textarea { min-height: 42px; padding: 8px 10px; font-size: 14px; border-radius: 12px; }
+.qe-mic { min-height: 42px; padding: 0 12px; border-radius: 12px; font-size: 14px; }
+.qe-fill { min-height: 38px; font-size: 14px; border-radius: 12px; }
+.qe-note { font-size: 13px; line-height: 1.6; }
+
+/* ---------- کادر اصلی فرم (رنگ بر اساس نوع) ---------- */
+.fm-main { --tint: #ecfdf5; --tint2: #a7f3d0; --tc: #047857; background: var(--tint); border: 1.5px solid var(--tint2); border-radius: 14px; padding: 8px; margin: 2px 0 10px; }
+.fm-main.is-rent { --tint: #eef2ff; --tint2: #c7d2fe; --tc: #4f46e5; }
+.fm-main [hidden] { display: none !important; }
+.fm-main .lf-seg { margin: 0 0 8px; background: #fff; }
+.fm-main .lf-seg button { min-height: 36px; font-size: 14px; }
+.fm-main .lf-seg button.on { background: var(--tc); }
+.fm-g2, .fm-g3 { display: grid; gap: 8px; margin-bottom: 8px; }
+.fm-g2 { grid-template-columns: 1fr 1fr; }
+.fm-g3 { grid-template-columns: 34fr 20fr 46fr; gap: 6px; }
+.fm-g2.r58 { grid-template-columns: 58fr 42fr; }
+.fm-g2.r62 { grid-template-columns: 62fr 38fr; }
+.fm-g2 > .set-row, .fm-g3 > .set-row { margin: 0; }
+.fm-main > :last-child, .fm-main .fm-g2:last-child, .fm-main .fm-g3:last-child { margin-bottom: 0; }
+.fm-main.is-sale .fm-g3 { margin-bottom: 0; }
+.fm-main.is-rent .fm-g3 { grid-template-columns: 1fr 1fr; }
+#cf-money { grid-template-columns: 1fr; margin-bottom: 0; }
+.fm-main.is-rent #cf-money { grid-template-columns: 1fr 1fr; }
+.fm-main #lf-rent-box { margin: 8px 0 0; }
+/* واحد مبلغ به شکل دکمه‌ی کوچک داخل کادر */
+.fm-main .money-row { position: relative; display: block; }
+.fm-main .money-in { width: 100%; box-sizing: border-box; padding-left: 70px; }
+.fm-main .money-unit { position: absolute; left: 4px; top: 4px; bottom: 4px; width: auto; min-width: 0; min-height: 0; border: 0; border-radius: 8px; background: var(--tint2); color: var(--tc); font-size: 12.5px; font-weight: 700; padding: 0 8px; text-align: center; -webkit-appearance: none; appearance: none; }
+
+/* ---------- تب‌های فرم فایل ---------- */
+.fm-tabs { display: flex; gap: 6px; margin: 0 0 10px; }
+.fm-tab { --tf: #0284c7; --tb: #e0f2fe; flex: 1; position: relative; border: 0; border-radius: 12px; min-height: 38px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; background: var(--tb); color: var(--tf); }
+.fm-tab[data-pc="amber"] { --tf: #b45309; --tb: #fef3c7; }
+.fm-tab[data-pc="purple"] { --tf: #7c3aed; --tb: #ede9fe; }
+.fm-tab.on { background: var(--tf); color: #fff; }
+.fm-tab.has::after { content: ''; position: absolute; top: 6px; left: 8px; width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 2px #fff; }
+.fm-pane[hidden] { display: none; }
+.fm-og { margin-bottom: 8px; }
+.fm-pane .opt-grp { padding: 0; gap: 6px; }
+.fm-pane .opt { min-height: 36px; padding: 0 13px; font-size: 13.5px; }
+.fm-pane[data-pc="sky"] .opt.on { background: #0284c7; border-color: #0284c7; }
+.fm-pane[data-pc="amber"] .opt.on { background: #b45309; border-color: #b45309; }
+.fm-pane[data-pc="purple"] .opt.on { background: #7c3aed; border-color: #7c3aed; }
+
+/* ---------- لیست‌ها: رنگ مرحله و نوع ---------- */
+.lr-group { gap: 6px; margin-top: 8px; }
+.lrow { min-height: 56px; padding: 8px 12px 8px 10px; gap: 8px; border-radius: 14px; }
+.lrow::before { top: 10px; bottom: 10px; }
+.lr-call { width: 34px; height: 34px; border-radius: 11px; }
+.tp.stg-first_call { background: #dbeafe; color: #1d4ed8; }
+.tp.stg-visit { background: #fef3c7; color: #b45309; }
+.tp.stg-negotiation { background: #ede9fe; color: #6d28d9; }
+.tp.stg-won { background: #d1fae5; color: #047857; }
+.tp.stg-lost { background: #e8edf3; color: #64748b; }
+.lrow.lt-sale .lr-pr { color: #047857; }
+.lrow.lt-rent .lr-pr, .lrow.lt-mortgage .lr-pr { color: #4f46e5; }
+.lrow.ls-closed .lr-pr { color: #94a3b8; }
+.fdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 5px; vertical-align: middle; background: #94a3b8; }
+.fd-overdue { background: #dc2626; } .fd-first_call { background: #2563eb; } .fd-visit { background: #f59e0b; } .fd-negotiation { background: #7c3aed; }
+.fd-sale { background: #10b981; } .fd-rent { background: #6366f1; } .fd-closed { background: #94a3b8; }
+.rd-card { padding: 12px; gap: 8px; border-radius: 18px; margin-bottom: 8px; }
+.rd-btn { min-height: 40px; }
+.qf-card { padding: 12px; gap: 8px; border-radius: 18px; }
+.qf-btn { min-height: 42px; font-size: 14px; }
+
+/* ---------- صفحه‌ی اول ---------- */
+.td-bar .td-chips { flex-wrap: nowrap; overflow: hidden; }
+.td-chip.fu { background: #dbeafe; color: #1d4ed8; }
+body.crm-only .home-grid { gap: 8px; }
+body.crm-only .qf-hero { padding: 12px; gap: 8px; border-radius: 18px; }
+.qf-hero-t { font-size: 18px; }
+.qf-hero-btn { height: 42px; font-size: 14px; }
+body.crm-only .home-grid .home-card[data-action="clients"],
+body.crm-only .home-grid .home-card[data-action="listings"] { min-height: 92px; padding: 10px 8px; gap: 6px; }
+body.crm-only .home-grid .home-card[data-action="clients"] { background: linear-gradient(155deg, #818cf8, #4338ca); }
+body.crm-only .home-grid .home-card[data-action="listings"] { background: linear-gradient(155deg, #34d399, #059669); }
+body.crm-only .home-grid .home-card[data-action="clients"] .hc-title,
+body.crm-only .home-grid .home-card[data-action="listings"] .hc-title { font-size: 16px; }
+body.crm-only .home-grid .home-card[data-action="card-views"] .hc-icon { background: #e0f2fe !important; color: #0284c7 !important; }
+body.crm-only .home-grid .home-card[data-action="quick-note"] .hc-icon { background: #fef3c7 !important; color: #b45309 !important; }
+
+/* ---------- نوار فیلتر (مشتری‌ها/فایل‌ها): ثابت و بدون اسکرول افقی؛ با نقطه‌ی رنگی هم جا می‌شود ---------- */
+.seg2 button { flex: 1 1 auto; min-width: 0; font-size: 11.5px; padding: 8px 4px; gap: 3px; }
+.seg2 em { font-size: 10.5px; padding: 1px 5px; }
+.seg2 .fdot { margin: 0; flex: none; width: 7px; height: 7px; }
+
+/* ============================================================
+   طرح جدید صفحه‌ی خانه = «برنامه‌ی امروز» + ناوبری با دکمه‌ی +
+   ============================================================ */
+body[data-screen="home"] #topbar { display: none; }
+#screen-home > .home-search, #screen-home > #home-stats, #screen-home > .home-foot { display: none !important; }
+#screen-home .home-grid { display: none !important; }
+.hm2-more { width: 100%; border: none; background: #f8fafc; padding: 10px; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--brand-dark); cursor: pointer; }
+/* ناوبری پایین + دکمه‌ی وسط */
+#bottom-nav .bn-fab { flex: none; width: 58px; height: 58px; margin: -26px 6px 0; border-radius: 50%; border: 4px solid #fff; background: var(--brand-dark); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px -8px rgba(15, 118, 110, .7); cursor: pointer; }
+/* برگه‌ی ثبت سریع */
+#hm2-add, #hm2-more { position: fixed; inset: 0; z-index: 70; display: none; }
+#hm2-add.open, #hm2-more.open { display: block; }
+.hm2-back { position: absolute; inset: 0; background: rgba(15, 23, 42, .45); }
+.hm2-panel { position: absolute; left: 0; right: 0; bottom: 0; max-width: 500px; margin: 0 auto; background: #fff; border-radius: 28px 28px 0 0; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); animation: fadeIn .18s ease; }
+.hm2-grab { width: 44px; height: 5px; border-radius: 3px; background: #e2e8f0; margin: 0 auto 18px; }
+.hm2-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hm2-opts button { border: none; background: none; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+.hm2-oi { width: 62px; height: 62px; border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+.o-amber { background: #fef3c7; color: #b45309; } .o-sky { background: #e0f2fe; color: #0369a1; } .o-green { background: #dcfce7; color: #15803d; } .o-indigo { background: #e0e7ff; color: #4338ca; }
+
+/* راهنمای «اولین بار» زیر هدر و فلش روی دکمه‌ی ؟ */
+/* پیام «اولین بار»: بالا کشیده می‌شود تا درست زیر دکمه‌ی «آموزش» بنشیند؛ مرکز فلش = مرکز دکمه (۱۴ حاشیه‌ی صفحه + ۹۶ + ۸ نیمه‌ی فلش = ۱۱۸) */
+#screen-home .hh-tip { position: relative; z-index: 2; margin: -34px 0 14px; box-shadow: 0 10px 24px -12px rgba(15, 23, 42, .5); }
+#screen-home .hh-tip::before { left: 96px; }
+/* برگه‌ی «بیشتر» */
+.hm2-qf { background: linear-gradient(135deg, #22d3ee, #0369a1); border-radius: 20px; padding: 14px 16px 16px; color: #fff; margin-bottom: 14px; }
+.hm2-qf-t { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.hm2-qf-b { display: flex; gap: 10px; }
+.hm2-qf-b button { flex: 1; height: 44px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.85); background: #fff; color: #0369a1; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.hm2-qf-b button.alt { background: transparent; color: #fff; }
+.hm2-mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hm2-mgrid button { display: flex; align-items: center; gap: 10px; border: none; background: #f4f6fa; border-radius: 16px; padding: 10px 12px; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer; text-align: start; }
+.hm2-mi { width: 38px; height: 38px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; }
+.o-slate { background: #e2e8f0; color: #334155; }
+
+
+/* ===== ارتقای طراحی (v3): کارت «مشتری الان می‌خواهد» روی صفحه‌ی اصلی، «بیشتر» گروه‌بندی‌شده، کنتراست ناوبری ===== */
+.hm2-gt { font-size: 12.5px; font-weight: 800; color: var(--muted); margin: 2px 4px 8px; }
+.hm2-mgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.hm2-mgrid3 button { display: flex; flex-direction: column; align-items: center; gap: 8px; border: none; background: #f4f6fa; border-radius: 18px; padding: 14px 6px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink); text-align: center; cursor: pointer; }
+.hm2-mgrid3 button:active { transform: scale(.97); }
+.hm2-mgrid3 .hm2-mi { width: 44px; height: 44px; border-radius: 14px; background: #dff3ef; color: var(--brand-dark); }
+#bottom-nav .bn-item { color: #536075; }
+
+/* ============================================================
+   صفحه‌ی خانه — طرح نهایی «صفحه اصلی ساده»
+   هدر سبز، «برنامه‌ی امروز» با چیپ، ردیف‌های مشتری، کارت «برنامه‌ی روزانه»، کارت شناورِ «مشتری الان می‌خواهد؟»
+   ============================================================ */
+#screen-home.screen { padding: 0 14px calc(196px + env(safe-area-inset-bottom)); }
+.hm2-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -14px 18px; padding: calc(18px + env(safe-area-inset-top)) 20px 24px; background: linear-gradient(160deg, #0f766e 0%, #0d6b64 100%); color: #fff; border-radius: 0 0 28px 28px; box-shadow: 0 12px 26px -16px rgba(15, 118, 110, .8); }
+.hm2-greet { font-size: 19px; font-weight: 800; line-height: 1.4; }
+.hm2-date { font-size: 12.5px; color: rgba(255, 255, 255, .82); margin-top: 2px; }
+.hm2-hbtns { display: flex; align-items: center; gap: 10px; }
+.hm2-help { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .12); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.hm2-help svg { width: 18px; height: 18px; }
+.hm2-avatar { width: 44px; height: 44px; border-radius: 50%; border: none; background: #fff; color: var(--brand-dark); font-family: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
+
+.hm2-sec { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
+.hm2-sec-t { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.hm2-sec-t b { font-size: 15.5px; font-weight: 800; }
+.hm2-chip { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.hm2-chip.ok { background: #d1fae5; color: #047857; }
+.hm2-chip.bad { background: #ffe4e6; color: #be123c; }
+.hm2-sec > button { border: none; background: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--brand-dark); cursor: pointer; flex: none; }
+
+.hm2-list { background: #fff; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px; }
+.hm2-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #eef2f7; cursor: pointer; }
+.hm2-row:last-child { border-bottom: none; }
+.hm2-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; }
+button.hm2-ic { cursor: pointer; }
+.hm2-ic.red { background: #ffe4e6; color: #e11d48; }
+.hm2-ic.indigo { background: #e0e7ff; color: #4338ca; }
+.hm2-ic.amber { background: #fef3c7; color: #b45309; }
+.hm2-ic.sky { background: #e0f2fe; color: #0369a1; }
+.hm2-main { flex: 1; min-width: 0; }
+.hm2-t { font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hm2-s { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.hm2-acts { display: flex; gap: 8px; flex: none; }
+.hm2-call, .hm2-act { width: 44px; height: 44px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.hm2-call { background: #16a34a; color: #fff; box-shadow: 0 6px 14px -6px rgba(22, 163, 74, .75); }
+.hm2-call svg { width: 20px; height: 20px; }
+.hm2-act { background: #eef2f7; color: #475569; }
+.hm2-card { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 14px; background: #fff; border: none; border-radius: 20px; box-shadow: var(--shadow); font-family: inherit; text-align: start; color: inherit; cursor: pointer; margin-bottom: 12px; }
+.hm2-card .hm2-main > span { display: block; }
+.hm2-chev { flex: none; display: flex; color: #94a3b8; }
+
+.hm2-want { position: fixed; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom)); width: calc(100% - 28px); max-width: 472px; margin: 0 auto; z-index: 44; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #fff; border-radius: 20px; box-shadow: 0 14px 30px -12px rgba(15, 23, 42, .38), 0 0 0 1px rgba(15, 23, 42, .04); }
+.hm2-want-m { flex: 1; min-width: 0; text-align: center; }
+.hm2-want-t { font-size: 14.5px; font-weight: 800; }
+.hm2-want-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.hm2-wb { flex: none; width: 58px; height: 54px; border-radius: 14px; border: 1.5px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.hm2-wb svg { width: 20px; height: 20px; }
+.hm2-wb.mic { background: #fff; border-color: #0d9488; color: #0f766e; }
+.hm2-wb.pen { background: #fff; border-color: #4338ca; color: #4338ca; }
+.hm2-wb:active { transform: scale(.97); }
+.hm2-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 14px; margin-bottom: 12px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+.hm2-empty b { font-size: 14.5px; }
+.hm2-empty span { font-size: 12px; color: var(--muted); }
+
+/* ============================================================
+   برگه‌ی «بیشتر» (سه گروه) و برگه‌ی «+» (سه کاشی) — طرح نهایی
+   ============================================================ */
+#hm2-more .hm2-panel { max-height: 88vh; overflow-y: auto; }
+.hm2-gt2 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; margin: 4px 2px 10px; }
+.hm2-gt2::before { content: ""; width: 4px; height: 20px; border-radius: 3px; background: currentColor; }
+.hm2-gt2.t-teal { color: #0f766e; } .hm2-gt2.t-orange { color: #b45309; } .hm2-gt2.t-indigo { color: #4338ca; }
+.hm2-mlist { background: #f6f7fb; border-radius: 24px; overflow: hidden; margin-bottom: 16px; }
+.hm2-mrow { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; border-bottom: 1px solid #eceff4; background: none; font-family: inherit; text-align: start; color: var(--ink); cursor: pointer; }
+.hm2-mrow:last-child { border-bottom: 0; }
+.hm2-mrow:active { background: #eef1f7; }
+.hm2-mrow .hm2-mi { width: 46px; height: 46px; border-radius: 14px; background: none; }
+.hm2-mrow .hm2-main > span { display: block; }
+.hm2-mrow .hm2-mi.m-mint { background: #d1fae5; color: #0f766e; }
+.hm2-mrow .hm2-mi.m-yellow { background: #fef3c7; color: #b45309; }
+.hm2-mrow .hm2-mi.m-indigo { background: #e0e7ff; color: #4338ca; }
+.hm2-badge { flex: none; background: #e11d48; color: #fff; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 12px; }
+.hm2-badge[hidden] { display: none; }
+.hm2-mrow.has-badge .hm2-chev { display: none; }
+.hm2-addh { font-size: 20px; font-weight: 800; margin: 2px 2px 4px; }
+.hm2-adds { font-size: 13.5px; color: var(--muted); margin: 0 2px 16px; }
+.hm2-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hm2-tile { border: 0; border-radius: 24px; padding: 18px 6px 16px; color: #fff; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; cursor: pointer; }
+.hm2-tile:active { transform: scale(.97); }
+.hm2-tile .ti { width: 56px; height: 56px; border-radius: 18px; background: rgba(255, 255, 255, .22); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.hm2-tile b { font-size: 16px; font-weight: 800; }
+.hm2-tile .s { font-size: 12.5px; opacity: .9; }
+.hm2-tile.tile-indigo { background: linear-gradient(160deg, #818cf8, #4338ca); box-shadow: 0 14px 24px -14px rgba(67, 56, 202, .8); }
+.hm2-tile.tile-green { background: linear-gradient(160deg, #4ade80, #15803d); box-shadow: 0 14px 24px -14px rgba(21, 128, 61, .8); }
+.hm2-tile.tile-sky { background: linear-gradient(160deg, #38bdf8, #0369a1); box-shadow: 0 14px 24px -14px rgba(3, 105, 161, .8); }
+
+/* راهنمای کوتاهِ نوشتن در «مشتری الان می‌خواهد» */
+.qf-how { margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #f6f7fb; font-size: 12.5px; line-height: 1.9; color: var(--muted); }
+.qf-how > b { display: block; color: var(--ink); font-size: 13px; }
+.qf-how span { display: block; }
+.qf-how span b { color: var(--ink); font-weight: 700; }
+
+/* ============ «جزئیات بیشتر» در فرم فایل ============ */
+.lf-more-btn { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; margin: 12px 0 8px; padding: 10px 12px; border: 1px solid #e6eaf0; border-radius: 10px; background: #fff; font-family: inherit; cursor: pointer; text-align: start; }
+.lf-more-t { font-size: 14px; color: #475569; font-weight: 600; }
+.lf-more-btn small { flex: 1; font-size: 11.5px; color: #94a3b8; }
+.lf-more-chev { color: #94a3b8; transition: transform .15s; }
+.lf-more-btn[aria-expanded="true"] .lf-more-chev { transform: rotate(180deg); }
+
+/* ============ «خبر مشتری‌ها» (خودکار پر می‌شود) و «ارسال به مشتری» ============ */
+.cw-note { margin: 6px 2px 10px; font-size: 12.5px; color: #64748b; line-height: 1.8; }
+.cw-empty { background: #fff; border: 1px solid #e6eaf0; border-radius: 16px; padding: 16px; line-height: 2; color: #334155; }
+.cw-empty b { display: block; margin-bottom: 4px; font-size: 14.5px; color: #0f172a; }
+.cw-empty ol { margin: 0; padding-inline-start: 20px; font-size: 13.5px; }
+.nw-h { display: flex; align-items: center; gap: 6px; margin: 14px 4px 6px; font-size: 13px; font-weight: 800; color: #475569; }
+.nw-h em { font-style: normal; font-size: 11.5px; background: #e8edf3; color: #64748b; border-radius: 8px; padding: 1px 8px; }
+.nw-row { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e6eaf0; border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+.nw-row.want { border-color: #86efac; background: #f0fdf4; }
+.nw-row.new { border-inline-start: 4px solid #0f766e; }
+.nw-row.off { opacity: .65; }
+.nw-ic { flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #eef1f7; color: #64748b; }
+.nw-row.want .nw-ic { background: #dcfce7; color: #15803d; }
+.nw-row.view .nw-ic { background: #e0e7ff; color: #4338ca; }
+.nw-main { flex: 1; min-width: 0; }
+.nw-t { font-size: 14px; line-height: 1.7; color: #0f172a; }
+.nw-s { font-size: 12px; color: #64748b; margin-top: 2px; }
+.nw-call { flex: none; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #16a34a; color: #fff; text-decoration: none; }
+.nw-more { flex: none; width: 32px; height: 38px; border: 0; background: none; color: #94a3b8; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.nw-menu { display: flex; flex-direction: column; gap: 8px; }
+.nw-menu .vr-b { width: 100%; justify-content: flex-start; padding: 12px 14px; font-size: 14px; }
+.cc-who { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; padding: 8px 12px; border-radius: 12px; background: #f6f7fb; font-size: 13px; color: #475569; }
+.cc-who[hidden], .set-row[hidden], #cc-contact[hidden] { display: none; }
+.cc-note-d { margin: 4px 0 10px; }
+.cc-note-d summary { font-size: 13px; color: #475569; cursor: pointer; padding: 6px 0; }
+.cc-textonly { margin-top: 8px; width: 100%; }
+
+/* ============ ثبت چند فایل (دفترچه) ============ */
+.lr-bulk { margin: 8px 0 0; width: 100%; }
+.bk-help { font-size: 13px; line-height: 1.9; color: #475569; margin-bottom: 8px; }
+.bk-help b { color: #0f172a; }
+.bk-ex { margin-top: 4px; padding: 8px 12px; border-radius: 12px; background: #f6f7fb; font-size: 12.5px; color: #64748b; }
+.bk-ta { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px 12px; border: 1px solid #e6eaf0; border-radius: 12px; font-family: inherit; font-size: 14px; line-height: 1.9; resize: vertical; }
+.bk-list { margin: 12px 0 4px; }
+.bk-row { display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid #e6eaf0; border-radius: 12px; padding: 10px; margin-bottom: 8px; cursor: pointer; }
+.bk-row input[type=checkbox] { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: #0f766e; }
+.bk-row.bad { border-color: #fecaca; background: #fef2f2; }
+.bk-row.dup { border-color: #fde68a; background: #fffbeb; }
+.bk-row.done { border-color: #86efac; background: #f0fdf4; }
+.bk-main { flex: 1; min-width: 0; }
+.bk-s { font-size: 14px; font-weight: 700; color: #0f172a; }
+.bk-raw { font-size: 12px; color: #94a3b8; margin-top: 2px; word-break: break-word; }
+.bk-e { font-size: 12.5px; color: #b42318; margin-top: 4px; line-height: 1.7; }
+.bk-d { font-size: 12.5px; color: #b45309; margin-top: 4px; line-height: 1.7; }
+
+/* ===== اصلاح صفحه‌ی اصلی: کارت شناور و نوار پایین ===== */
+#bottom-nav { background: #fff; }   /* متن زیر نوار دیده نشود */
+.hm2-want { background: transparent; box-shadow: none; }
+.hm2-want::before { content: ""; position: absolute; inset: 0; border-radius: 20px; background: #fff; box-shadow: 0 14px 30px -12px rgba(15, 23, 42, .38), 0 0 0 1px rgba(15, 23, 42, .04); z-index: -1; }   /* خودِ کارت (سفید) */
+.hm2-want::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(92px + env(safe-area-inset-bottom) + 24px); background: var(--bg, #f1f4f8); z-index: -2; pointer-events: none; }   /* زیر کارت: فاصله‌ی کارت تا نوار پایین پر می‌شود تا محتوا از لایش دیده نشود */
+
+
+/* ============================================================
+   آموزش: گروه‌بندی فهرست + قدم‌های شماره‌دار و جداشده
+   ============================================================ */
+.hp2-prog { background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); }
+.hp2-prow { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.hp2-prow b { font-size: 14.5px; } .hp2-prow span { color: var(--muted); }
+.hp2-bar { height: 8px; border-radius: 6px; background: #e5eaf1; overflow: hidden; }
+.hp2-bar i { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #0f766e); border-radius: 6px; float: right; }
+.hp2-start { margin-top: 10px; background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; border-radius: 18px; padding: 11px 14px; display: flex; align-items: center; gap: 10px; }
+.hp2-start b { display: block; font-size: 14.5px; } .hp2-start small { font-size: 11.5px; opacity: .92; }
+.hp2-start button { border: none; background: #fff; color: var(--brand-dark); font-family: inherit; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 12px; cursor: pointer; }
+.hp2-gh { display: flex; align-items: center; gap: 8px; margin: 16px 4px 6px; }
+.hp2-gh i { width: 8px; height: 8px; border-radius: 50%; } .hp2-gh b { font-size: 14px; }
+.hp2-gh small { font-size: 11px; color: var(--muted); background: #e6ebf2; padding: 2px 9px; border-radius: 99px; }
+.hp2-card { background: #fff; border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+.hp2-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: none; border-bottom: 1px solid #eef2f7; background: none; font-family: inherit; text-align: start; cursor: pointer; }
+.hp2-row:last-child { border-bottom: none; }
+.hp2-row .hp-t { display: block; font-size: 14px; font-weight: 700; } .hp2-row .hp-s { display: block; font-size: 11.5px; color: var(--muted); }
+.hp2-st { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.hp2-st.ok { color: #059669; font-weight: 700; } .hp2-st.go { color: var(--brand-dark); font-weight: 700; }
+.hp2-seg { display: flex; gap: 3px; margin: 4px 0 12px; }
+.hp2-seg i { flex: 1; height: 5px; border-radius: 3px; background: #dbe2ec; }
+.hp2-seg i.d { background: #14b8a6; } .hp2-seg i.c { background: #0f766e; }
+.hp2-mock { background: #fff; border-radius: 20px; padding: 12px; box-shadow: var(--shadow); }
+.hp2-mock .mk { margin: 0; }
+.hp2-sh { display: flex; align-items: center; gap: 8px; margin: 16px 4px 8px; }
+.hp2-sh .n { width: 26px; height: 26px; border-radius: 50%; background: var(--brand-dark); color: #fff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.hp2-sh b { font-size: 16px; }
+.hp2-acts { background: #fff; border-radius: 18px; padding: 4px 14px; box-shadow: var(--shadow); }
+.hp2-acts .ac { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eef2f7; font-size: 13.5px; line-height: 1.8; color: #334155; }
+.hp2-acts .ac:last-child { border-bottom: none; }
+.hp2-acts .ac i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #ccfbf1; color: var(--brand-dark); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 4px; }
+.hp2-tip { margin-top: 10px; background: #fff7e0; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: #7c4a03; line-height: 1.8; }
+.hp2-nav { position: sticky; bottom: 0; margin: 16px -14px 0; background: #fff; border-top: 1px solid #e8edf3; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); z-index: 5; }
+.hp2-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.hp2-chips::-webkit-scrollbar { display: none; }
+.hp2-chips button { flex: none; width: 28px; height: 28px; border-radius: 50%; border: none; background: #eef2f7; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.hp2-chips button.d { background: #ccfbf1; color: var(--brand-dark); } .hp2-chips button.c { background: var(--brand-dark); color: #fff; }
+.hp2-btns { display: flex; gap: 10px; }
+.hp2-b { height: 46px; border-radius: 15px; border: none; font-family: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.hp2-b.p { flex: 2; background: linear-gradient(90deg, #0d9488, #0f766e); color: #fff; } .hp2-b.s { flex: 1; background: #eef2f7; color: #334155; }
